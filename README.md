@@ -30,7 +30,7 @@
 | 浏览器 | Chrome 或 Edge（自动弹出面板窗口） | Chrome 或 Edge |
 | NapCat | 自行下载解压到 `NapCat.Shell/`（`setup.bat` 会引导） | ✅ 已内置 |
 
-> 懒人推荐：直接下载仓库里的 `StarVoiceBot_share.zip`，解压双击 `StarVoiceBot.exe` 即可，无需安装任何环境。
+> 懒人推荐：直接下载仓库里的 `StarVoiceBot_share.zip`，解压双击 `StarVoiceBot.exe` 即可，无需安装任何环境（API Key 与音色仍需自行配置，见下方指南）。
 
 ## 工作原理
 
@@ -55,7 +55,7 @@
 
 ## 使用方法（源码运行）
 
-> 💡 **不想装环境？** 到 [Releases](../../releases) 页面或本仓库根目录下载 `StarVoiceBot_share.zip`，已内置 Python 环境、全部依赖和 NapCat，解压后双击 `StarVoiceBot.exe` 即可使用，无需任何配置。
+> 💡 **不想装环境？** 到 [Releases](../../releases) 页面或本仓库根目录下载 `StarVoiceBot_share.zip`，已内置 Python 环境、全部依赖和 NapCat，解压后双击 `StarVoiceBot.exe` 即可启动；但**首次使用仍需自行配置 API Key 并选取音色**，见下方 [API 配置指南](#api-配置指南)。
 
 1. 双击运行 `setup.bat`（或手动执行下面两步）：
    - 检查 Python 环境（需要 Python 3.10+，[下载地址](https://www.python.org/downloads/)，安装时勾选 "Add Python to PATH"）
