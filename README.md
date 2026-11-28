@@ -43,11 +43,14 @@
 
 ## 使用方法（源码运行）
 
-1. 安装 Python 3.10+ 和依赖：
-   ```bash
-   pip install requests websocket-client
-   ```
-2. 下载并解压 [NapCat](https://github.com/NapNeko/NapCatQQ) 到项目目录下的 `NapCat.Shell/`
+1. 双击运行 `setup.bat`（或手动执行下面两步）：
+   - 检查 Python 环境（需要 Python 3.10+，[下载地址](https://www.python.org/downloads/)，安装时勾选 "Add Python to PATH"）
+   - 自动安装依赖：
+     ```bash
+     pip install requests websocket-client
+     ```
+   - 检查 NapCat 是否就位，没有的话提示你下载：
+2. 下载并解压 [NapCat](https://github.com/NapNeko/NapCatQQ)（Releases 页面的 `NapCat.Shell.zip`）到项目目录下的 `NapCat.Shell/`
 3. 启动：
    ```bash
    python app.py
