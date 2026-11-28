@@ -1,0 +1,46 @@
+# ===== 敏感 / 个人数据（绝不上传）=====
+# 含 API Key 的配置（首次运行自动生成）
+breeze_config.json
+# 机器人长期记忆（聊天数据）
+memory.json
+# 个人照片素材
+star_source.jpg
+webui_static/avatar.jpg
+# 运行日志与 PID
+*.log
+*.pid
+# NapCat 个人配置 / 登录态 / 缓存
+NapCat.Shell/config/napcat_*.json
+NapCat.Shell/config/napcat_protocol_*.json
+NapCat.Shell/config/onebot11_*.json
+NapCat.Shell/config/passkey.json
+NapCat.Shell/cache/
+NapCat.Shell/logs/
+
+# ===== 运行产物 =====
+# 合成语音缓存
+tts/
+# 面板浏览器 profile
+chrome-app-profile/
+# 跨进程锁目录
+.locks/
+__pycache__/
+*.pyc
+# 打包产物（体积大且含个人配置）
+dist/
+build/
+# 打包版残留副本
+VoiceBot/
+VoiceBot.zip
+
+# ===== 第三方本体（体积大，请用户自行下载）=====
+NapCat.Shell/
+
+# ===== 分享包产物 =====
+StarVoiceBot_share/
+StarVoiceBot_分享版.zip
+
+# ===== 系统杂项 =====
+Thumbs.db
+desktop.ini
+~$*

@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>语音机器人控制台</title>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico?v=7">
+  <link rel="stylesheet" href="/static/style.css?v=6">
+</head>
+
+<body>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <div class="app">
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-card">
+        <div class="avatar-ring" id="brandAvatarRing">
+          <img src="/static/avatar.jpg" alt="机器人头像" class="avatar-img" onerror="this.style.display='none'">
+          <span class="status-pulse" id="brandPulse"></span>
+        </div>
+        <div class="brand-info">
+          <div class="brand-title" id="brandTitle" title="点击修改机器人名字"></div>
+          <div class="brand-sub" id="brandMeta">Voice Bot Console</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="主导航">
+        <div class="nav-group">工作台</div>
+        <button class="nav-item active" data-page="overview" type="button">
+          <span class="nav-ico"><svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="2" />
+              <rect x="14" y="3" width="7" height="7" rx="2" />
+              <rect x="3" y="14" width="7" height="7" rx="2" />
+              <rect x="14" y="14" width="7" height="7" rx="2" />
+            </svg></span>
+          <span>概览与控制台</span>
+        </button>
+        <button class="nav-item" data-page="playground" type="button">
+          <span class="nav-ico"><svg viewBox="0 0 24 24">
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg></span>
+          <span>在线试聊</span>
+          <span class="nav-badge">NEW</span>
+        </button>
+
+        <div class="nav-group">大脑与声音</div>
+        <button class="nav-item" data-page="model" type="button">
+          <span class="nav-ico"><svg viewBox="0 0 24 24">
+              <path
+                d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+              <circle cx="12" cy="12" r="3" />
+            </svg></span>
+          <span>模型与接口</span>
+        </button>
+        <button class="nav-item" data-page="persona" type="button">
+          <span class="nav-ico"><svg viewBox="0 0 24 24">
+              <path
+                d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z" />
+            </svg></span>
+          <span>人格与语气</span>
+        </button>
+        <button class="nav-item" data-page="voice" type="button">
+          <span class="nav-ico"><svg viewBox="0 0 24 24">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" y1="19" x2="12" y2="23" />
+              <line x1="8" y1="23" x2="16" y2="23" />
+            </svg></span>
+          <span>语音实验室</span>
+        </button>
+        <button class="nav-item" data-page="chat" type="button">
+          <span class="nav-ico"><svg viewBox="0 0 24 24">
+              <line x1="4" y1="21" x2="4" y2="14" />
+              <line x1="4" y1="10" x2="4" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12" y2="3" />
+              <line x1="20" y1="21" x2="20" y2="16" />
+              <line x1="20" y1="12" x2="20" y2="3" />
+              <line x1="1" y1="14" x2="7" y2="14" />
+              <line x1="9" y1="8" x2="15" y2="8" />
+              <line x1="17" y1="16" x2="23" y2="16" />
+            </svg></span>
+          <span>聊天与防抖</span>
+        </button>
+        <button class="nav-item" data-page="memory" type="button">
+          <span class="nav-ico"><svg viewBox="0 0 24 24">
+              <path
+                d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.54z" />
+              <path
+                d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.54z" />
+            </svg></span>
+          <span>长期记忆库</span>
+        </button>
+
+        <div class="nav-group">连接与运维</div>
+        <button class="nav-item" data-page="reply" type="button">
+          <span class="nav-ico"><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <circle cx="12" cy="12" r="6" />
+              <circle cx="12" cy="12" r="2" />
+            </svg></span>
+          <span>回复规则</span>
+        </button>
+        <button class="nav-item" data-page="diagnose" type="button">
+          <span class="nav-ico"><svg viewBox="0 0 24 24">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg></span>
+          <span>诊断检查</span>
+        </button>
+        <button class="nav-item" data-page="logs" type="button">
+          <span class="nav-ico"><svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg></span>
+          <span>运行日志</span>
+        </button>
+      </nav>
+
+      <div class="side-foot">
+        <div class="foot-actions">
+          <div class="theme-control">
+            <button id="themeSwitch" class="ts-switch" type="button" role="switch" aria-checked="false"
+              aria-label="切换晴空 / 星夜模式" title="切换晴空 / 星夜模式">
+              <span class="ts-track" aria-hidden="true">
+                <span class="ts-sky ts-sky-day"></span>
+                <span class="ts-sky ts-sky-night"></span>
+                <span class="ts-deco ts-deco-day">
+                  <span class="ts-sun"></span>
+                  <span class="ts-cloud ts-cloud-a"></span>
+                  <span class="ts-cloud ts-cloud-b"></span>
+                </span>
+                <span class="ts-deco ts-deco-night">
+                  <span class="ts-moon"></span>
+                  <span class="ts-star ts-star-a"></span>
+                  <span class="ts-star ts-star-b"></span>
+                  <span class="ts-star ts-star-c"></span>
+                  <span class="ts-star ts-star-d"></span>
+                </span>
+              </span>
+              <span class="ts-trail" id="tsTrail" aria-hidden="true"></span>
+              <span class="ts-thumb" id="tsThumb" aria-hidden="true">
+                <span class="ts-thumb-face" id="tsThumbIco">☀️</span>
+              </span>
+            </button>
+            <div class="ts-meta">
+              <span class="ts-name" id="themeLabel">晴空模式</span>
+              <span class="ts-hint">点击切换</span>
+            </div>
+          </div>
+        </div>
+        <div class="foot-note">本地运行</div>
+      </div>
+    </aside>
+
+    <!-- ============ Main ============ -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="btnMobileNav" type="button" aria-label="菜单">☰</button>
+          <div>
+            <h1 id="pageTitle">概览与控制台</h1>
+            <p class="sub" id="pageSub">运行状态 · QR 扫码登录 · 最近 QQ 互动</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="dirty-bar" id="dirtyBar" hidden>
+            <span class="dirty-dot"></span>
+            <span>有未保存更改</span>
+            <button id="btnQuickSave" class="btn btn-primary btn-xs" type="button">立即保存</button>
+          </div>
+          <span class="status-pill"><span class="dot" id="dotNap"></span><span>NapCat</span><strong
+              id="napTxt">检测中</strong></span>
+          <span class="status-pill"><span class="dot" id="dotDaemon"></span><span>进程</span><strong
+              id="daemonTxt">检测中</strong></span>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- ---------- 1. 概览与控制台 ---------- -->
+        <section class="page active" id="page-overview">
+          <div class="hero-card">
+            <div class="hero-main">
+              <div class="hero-avatar-wrap">
+                <img id="botAvatarImg" src="/static/avatar.jpg" alt="机器人头像" class="hero-avatar"
+                  onerror="this.src='/static/avatar.jpg'">
+                <span class="hero-online-badge" id="heroBadge">离线</span>
+              </div>
+              <div class="hero-info">
+                <div class="hero-title-row">
+                  <h2 id="heroName">正在等待连接…</h2>
+                  <span class="chip chip-soft" id="heroModeChip">私聊 · 回复所有人</span>
+                </div>
+                <p class="hero-desc" id="heroDesc">QQ语音</p>
+                <div class="hero-tags">
+                  <span class="chip" id="chipAccount">账号：未登录</span>
+                  <span class="chip" id="chipModel">模型：-</span>
+                  <span class="chip" id="chipVoice">音色：-</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-actions">
+              <button id="btnStart" class="btn btn-primary btn-sm" type="button">▶ 启动</button>
+              <button id="btnRestart" class="btn btn-ghost btn-sm" type="button">↻ 重启</button>
+              <button id="btnStop" class="btn btn-ghost btn-sm" type="button">■ 停止</button>
+              <button id="btnRefresh" class="btn btn-ghost btn-sm" type="button">刷新状态</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card" id="statNap">
+              <div class="kpi-icon kpi-blue">🌐</div>
+              <div class="kpi-body">
+                <div class="kpi-lbl">NapCat 网关</div>
+                <div class="kpi-val" id="napVal">检测中…</div>
+                <div class="kpi-sub" id="napSub">OneBot 11 · 端口 3000/3001</div>
+              </div>
+            </div>
+            <div class="kpi-card" id="statDaemon">
+              <div class="kpi-icon kpi-emerald">🤖</div>
+              <div class="kpi-body">
+                <div class="kpi-lbl">语音</div>
+                <div class="kpi-val" id="daemonVal">检测中…</div>
+                <div class="kpi-sub">自动重连 · 配置热生效</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon kpi-amber">💬</div>
+              <div class="kpi-body">
+                <div class="kpi-lbl">今日互动 / 耗时</div>
+                <div class="kpi-val"><span id="kpiToday">0</span> <small>条</small></div>
+                <div class="kpi-sub">平均响应 <span id="kpiAvgMs">-</span></div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon kpi-purple">🎵</div>
+              <div class="kpi-body">
+                <div class="kpi-lbl">语音缓存</div>
+                <div class="kpi-val"><span id="kpiCacheFiles">0</span> <small>个</small></div>
+                <div class="kpi-sub">
+                  <span id="kpiCacheSize">0 KB</span> ·
+                  <button id="btnCleanCacheMini" class="link-btn" type="button">立即清理</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="overview-split">
+            <!-- NapCat QR & Launcher -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>NapCat 启动器 · QQ 登录</h3>
+                  <p class="hint">仅控制机器人的QQ进程</p>
+                </div>
+                <div class="row">
+                  <button id="btnNapStart" class="btn btn-primary btn-sm" type="button">启动 / 重新扫码</button>
+                  <button id="btnNapStop" class="btn btn-ghost btn-sm" type="button">关闭 QQ+NapCat</button>
+                </div>
+              </div>
+
+              <div class="qr-stage" id="qrStage">
+                <div class="qr-card">
+                  <div class="qr-frame" id="qrFrame">
+                    <img id="qrImg" src="" alt="QQ 登录二维码">
+                    <div class="qr-placeholder" id="qrPlaceholder">
+                      <span>暂无二维码</span>
+                      <small>点击「启动 / 重新扫码」生成</small>
+                    </div>
+                  </div>
+                  <div class="qr-caption" id="qrHint">检测中…</div>
+                  <div class="row" style="justify-content:center;margin-top:8px">
+                    <button id="btnQrRefresh" class="btn btn-ghost btn-xs" type="button">刷新二维码</button>
+                    <button id="btnRefreshAccount" class="btn btn-ghost btn-xs" type="button">检测登录</button>
+                  </div>
+                </div>
+                <div class="nap-log-col">
+                  <div class="mini-head">
+                    <span>启动器输出（自动刷新）</span>
+                    <button id="btnNapLog" class="link-btn" type="button">刷新</button>
+                  </div>
+                  <pre id="napLogBox" class="code-box compact">点击「启动 / 重新扫码」后，后台输出会实时显示在这里</pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Activity Feed -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>最近 QQ 互动与语音回放</h3>
+                  <p class="hint">实时记录收到的消息与生成的回复，可直接点播试听</p>
+                </div>
+                <div class="row">
+                  <button id="btnRefreshActivity" class="btn btn-ghost btn-xs" type="button">刷新</button>
+                  <button id="btnClearActivity" class="btn btn-ghost btn-xs" type="button">清空记录</button>
+                </div>
+              </div>
+              <div id="activityFeed" class="activity-feed">
+                <div class="empty-state">暂无互动记录。给机器人发消息或使用「在线试聊」后会显示在这里。</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 2. 在线试聊 Playground ---------- -->
+        <section class="page" id="page-playground">
+          <div class="playground-shell">
+            <div class="card playground-card">
+              <div class="card-head">
+                <div class="row">
+                  <img src="/static/avatar.jpg" alt="机器人" class="mini-avatar">
+                  <div>
+                    <h3>与实时试聊</h3>
+                    <p class="hint">直接测试当前人设、长期记忆与语音效果，无需切换 QQ</p>
+                  </div>
+                </div>
+                <div class="row">
+                  <label class="switch-pill" title="回复同时合成 Breeze 语音">
+                    <input type="checkbox" id="pgSpeak" checked>
+                    <span>语音合成</span>
+                  </label>
+                  <label class="switch-pill" title="实时应用你在其它页面还没保存的修改">
+                    <input type="checkbox" id="pgUseDraft" checked>
+                    <span>使用当前草稿参数</span>
+                  </label>
+                  <button id="btnPgClear" class="btn btn-ghost btn-xs" type="button">清空试聊</button>
+                </div>
+              </div>
+
+              <div class="pg-messages" id="pgMessages">
+                <div class="pg-welcome">
+                  <img src="/static/avatar.jpg" alt="机器人" class="pg-welcome-img">
+                  <h4 id="pgWelcomeTitle">嗨，我是Chat GPT呀！</h4>
+                  <p>在下方输入你想聊的话，或点击快捷话题开始测试吧～</p>
+                  <div class="pg-chips" id="pgSuggestions">
+                    <button class="suggest-chip" type="button" data-msg="你好呀，自我介绍一下吧！">自我介绍一下</button>
+                    <button class="suggest-chip" type="button" data-msg="现在几点啦？今天星期几呀？">现在几点啦？</button>
+                    <button class="suggest-chip" type="button" data-msg="今天工作好累呀，哄哄我好不好">今天好累哄哄我</button>
+                    <button class="suggest-chip" type="button" data-msg="记住我最喜欢吃草莓蛋糕哦">测试长期记忆</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pg-composer">
+                <textarea id="pgInput" rows="2" placeholder="输入想跟说的话… (Enter 发送，Shift+Enter 换行)"></textarea>
+                <button id="btnPgSend" class="btn btn-primary" type="button">发送</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 3. 模型与接口 ---------- -->
+        <section class="page" id="page-model">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>语音服务 · Breeze Blue TTS</h3>
+                <p class="hint">负责将回复合成为自然可爱的语音</p>
+              </div>
+            </div>
+            <div class="grid">
+              <div class="full">
+                <label>Breeze API Key</label>
+                <div class="input-with-btn">
+                  <input id="breezeKey" type="password" autocomplete="off" placeholder="brz_...">
+                  <button class="btn btn-ghost btn-sm toggle-eye" data-target="breezeKey" type="button">显示</button>
+                </div>
+              </div>
+              <div>
+                <label>选择或搜索音色</label>
+                <div class="row">
+                  <select id="voiceSelect" style="flex:1">
+                    <option value="">— 点击右侧从账号加载音色 —</option>
+                  </select>
+                  <button id="btnVoices" class="btn btn-ghost btn-sm" type="button">拉取列表</button>
+                </div>
+                <div class="field-tip" id="voiceMsg">拉取后可直接选择，也可在下方手动填写 Voice ID</div>
+              </div>
+              <div>
+                <label>当前 Voice ID</label>
+                <input id="voiceId" placeholder="voc_...">
+              </div>
+              <div><label>语音模型 model_id</label><input id="modelId" placeholder="breeze-tts-2"></div>
+              <div><label>语言代码 language_code</label><input id="languageCode" placeholder="zh"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>大模型接口 · LLM（OpenAI 兼容）</h3>
+                <p class="hint">负责理解对话并生成人设回复；可一键填入主流服务商配置（不覆盖你的 API Key）</p>
+              </div>
+            </div>
+            <div class="preset-strip" id="llmPresets">
+              <span class="preset-label">快速预设：</span>
+              <button class="preset-btn" type="button" data-url="https://api.deepseek.com"
+                data-model="deepseek-chat">DeepSeek Chat</button>
+              <button class="preset-btn" type="button" data-url="https://api.deepseek.com"
+                data-model="deepseek-flash">DeepSeek Flash</button>
+              <button class="preset-btn" type="button" data-url="https://api.openai.com/v1"
+                data-model="gpt-4o-mini">OpenAI</button>
+              <button class="preset-btn" type="button" data-url="https://api.siliconflow.cn/v1"
+                data-model="Qwen/Qwen2.5-7B-Instruct">硅基流动</button>
+              <button class="preset-btn" type="button" data-url="https://open.bigmodel.cn/api/paas/v4"
+                data-model="glm-4-flash">智谱 GLM</button>
+              <button class="preset-btn" type="button" data-url="https://api.moonshot.cn/v1"
+                data-model="moonshot-v1-8k">Kimi</button>
+              <button class="preset-btn" type="button" data-url="http://127.0.0.1:11434/v1" data-model="qwen2.5:7b">本地
+                Ollama</button>
+            </div>
+            <div class="grid" style="margin-top:14px">
+              <div class="full"><label>接口地址 base_url</label><input id="llmBase" placeholder="https://api.deepseek.com">
+              </div>
+              <div>
+                <label>API Key</label>
+                <div class="input-with-btn">
+                  <input id="llmKey" type="password" autocomplete="off" placeholder="sk-...">
+                  <button class="btn btn-ghost btn-sm toggle-eye" data-target="llmKey" type="button">显示</button>
+                </div>
+              </div>
+              <div><label>模型名称 model</label><input id="llmModel" placeholder="deepseek-flash"></div>
+              <div class="full toggle-row">
+                <label class="switch">
+                  <input type="checkbox" id="llmEnabled">
+                  <span class="slider"></span>
+                </label>
+                <div>
+                  <div class="toggle-title">启用大模型智能对话</div>
+                  <div class="toggle-sub">关闭后仅作为纯 TTS 复读机，原样朗读收到的消息</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary btn-save-all" type="button">保存配置</button>
+              <button id="btnSaveAndDiag" class="btn btn-ghost" type="button">保存并诊断连通性</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 4. 人格与语气 ---------- -->
+        <section class="page" id="page-persona">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>人设模板 · 一键切换风格</h3>
+                <p class="hint">可快速套用人设模板，再按需要微调声音情绪与系统提示词</p>
+              </div>
+            </div>
+            <div class="persona-grid" id="personaTemplates">
+              <button class="persona-card" type="button" data-tpl="star">
+                <div class="p-title">⭐ 活泼的小女孩</div>
+                <div class="p-desc">天真俏皮、轻快带撒娇的 7 岁小朋友（默认）</div>
+              </button>
+              <button class="persona-card" type="button" data-tpl="gentle">
+                <div class="p-title">🌸 温柔元气少女</div>
+                <div class="p-desc">体贴治愈、语气温和暖心，适合日常陪伴</div>
+              </button>
+              <button class="persona-card" type="button" data-tpl="neko">
+                <div class="p-title">🐱 傲娇小猫娘</div>
+                <div class="p-desc">嘴硬心软、略带傲娇吐槽的二次元风格</div>
+              </button>
+              <button class="persona-card" type="button" data-tpl="assistant">
+                <div class="p-title">🎧 干练语音助手</div>
+                <div class="p-desc">清晰简洁、礼貌高效，适合信息查询播报</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>声音情绪与对话人格</h3>
+                <p class="hint">音色语气影响说话腔调；系统提示词决定回复内容与风格</p>
+              </div>
+            </div>
+            <div class="grid">
+              <div class="full">
+                <div class="label-row">
+                  <label>音色语气 instructions（影响声音情绪）</label>
+                  <span class="char-count" id="cntInstructions">0 字</span>
+                </div>
+                <textarea id="instructions" rows="3" placeholder="例如：用活泼、天真、充满童趣的语气说话…"></textarea>
+              </div>
+              <div class="full">
+                <div class="label-row">
+                  <label>对话人格 system_prompt（影响回复内容）</label>
+                  <span class="char-count" id="cntPrompt">0 字</span>
+                </div>
+                <textarea id="systemPrompt" rows="8" placeholder="描述机器人的身份、性格、长度要求…"></textarea>
+              </div>
+              <div class="toggle-row">
+                <label class="switch"><input type="checkbox" id="banKinship"><span class="slider"></span></label>
+                <div>
+                  <div class="toggle-title">亲属称呼过滤</div>
+                  <div class="toggle-sub">自动替换「哥哥/姐姐/弟弟/妹妹」等称呼</div>
+                </div>
+              </div>
+              <div class="toggle-row">
+                <label class="switch"><input type="checkbox" id="stripStage"><span class="slider"></span></label>
+                <div>
+                  <div class="toggle-title">TTS 文本自动清洗</div>
+                  <div class="toggle-sub">朗读前自动去除括号动作描写、Emoji 与 Markdown 符号</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary btn-save-all" type="button">保存配置</button>
+              <button id="btnGoPlayground" class="btn btn-ghost" type="button">去试聊验证效果 →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 5. 语音实验室 ---------- -->
+        <section class="page" id="page-voice">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>声学参数微调</h3>
+                <p class="hint">拖动滑块实时调节，可在下方播放器立刻试听</p>
+              </div>
+            </div>
+            <div class="slider-grid">
+              <div class="slider-field">
+                <div class="label-row">
+                  <label>语速 speed（0.5 慢 ~ 2.0 快）</label>
+                  <input id="speed" type="number" step="0.05" min="0.5" max="2" class="num-pill">
+                </div>
+                <input id="speedRange" type="range" min="0.5" max="2" step="0.05">
+              </div>
+              <div class="slider-field">
+                <div class="label-row">
+                  <label>情绪强度 guidance_scale（1 ~ 10）</label>
+                  <input id="guidance" type="number" step="0.1" min="1" max="10" class="num-pill">
+                </div>
+                <input id="guidanceRange" type="range" min="1" max="10" step="0.1">
+              </div>
+              <div class="slider-field">
+                <div class="label-row">
+                  <label>音量 volume（0 ~ 2）</label>
+                  <input id="volume" type="number" step="0.05" min="0" max="2" class="num-pill">
+                </div>
+                <input id="volumeRange" type="range" min="0" max="2" step="0.05">
+              </div>
+              <div class="slider-field">
+                <div class="label-row">
+                  <label>语音缓存自动保留时长（小时，0=不自动删）</label>
+                  <input id="ttsRetention" type="number" min="0" max="720" class="num-pill">
+                </div>
+                <div class="toggle-row" style="margin-top:8px">
+                  <label class="switch"><input type="checkbox" id="speakerBoost"><span class="slider"></span></label>
+                  <div>
+                    <div class="toggle-title">开启 Speaker Boost</div>
+                    <div class="toggle-sub">增强人声清晰度与音色还原度</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary btn-save-all" type="button">保存语音参数</button>
+              <button id="btnSaveRestart" class="btn btn-ghost" type="button">保存并重启</button>
+            </div>
+          </div>
+
+          <div class="grid">
+            <!-- Browser Audio Audition -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>浏览器实时试听</h3>
+                  <p class="hint">使用当前页面声学参数合成音频，直接在网页内播放</p>
+                </div>
+              </div>
+              <label>试听文本</label>
+              <textarea id="auditionText" rows="3" placeholder="输入想让机器人试读的话…">你好呀！今天天气真不错，要不要一起出去玩呀？</textarea>
+              <div class="row" style="margin-top:12px">
+                <button id="btnAudition" class="btn btn-primary btn-sm" type="button">▶ 生成并试听</button>
+                <span class="field-tip" id="auditionMeta"></span>
+              </div>
+              <div class="audio-dock" id="auditionDock" hidden>
+                <audio id="auditionAudio" controls></audio>
+                <div class="field-tip" id="auditionSpoken"></div>
+              </div>
+            </div>
+
+            <!-- Send to QQ -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>主动发送消息到 QQ</h3>
+                  <p class="hint">直接向指定好友或 QQ 群发送一条语音或文字</p>
+                </div>
+              </div>
+              <div class="grid">
+                <div>
+                  <label>目标类型</label>
+                  <select id="sendTargetType">
+                    <option value="private">私聊好友 QQ</option>
+                    <option value="group">QQ 群聊</option>
+                  </select>
+                </div>
+                <div>
+                  <label>发送形式</label>
+                  <select id="sendFormat">
+                    <option value="voice">仅语音</option>
+                    <option value="voice+text">语音 + 文字</option>
+                    <option value="text">仅文字</option>
+                  </select>
+                </div>
+                <div class="full"><label>接收 QQ 号 / 群号</label><input id="testTo" placeholder="例如 123456789"></div>
+                <div class="full"><label>消息内容</label><input id="testText" placeholder="留空使用默认测试语"></div>
+              </div>
+              <div class="row" style="margin-top:14px">
+                <button id="btnTest" class="btn btn-ghost btn-sm" type="button">发送测试消息到 QQ</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 6. 聊天与防抖 ---------- -->
+        <section class="page" id="page-chat">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>对话策略与防抖合并</h3>
+                <p class="hint">优化连续发消息体验、时间感知、容错兜底与记忆提取周期</p>
+              </div>
+            </div>
+            <div class="grid">
+              <div>
+                <label>历史记忆轮数（0 ~ 50）</label>
+                <input id="historyTurns" type="number" min="0" max="50">
+                <div class="field-tip">每次对话携带最近几轮上下文</div>
+              </div>
+              <div>
+                <div class="label-row">
+                  <label>生成多样性 temperature（0 ~ 2）</label>
+                  <span class="chip" id="tempValTag">0.95</span>
+                </div>
+                <input id="temperature" type="number" step="0.05" min="0" max="2">
+                <div class="field-tip">越高越活泼发散，越低越稳定</div>
+              </div>
+              <div>
+                <label>单次回复上限 max_tokens</label>
+                <input id="maxTokens" type="number" min="20" max="4000">
+                <div class="field-tip">限制大模型单次生成最大长度</div>
+              </div>
+              <div>
+                <label>单段朗读字数上限</label>
+                <input id="maxChars" type="number" min="100" max="2000">
+                <div class="field-tip">超过该字数会自动拆成多条语音</div>
+              </div>
+              <div>
+                <label>消息合并防抖 debounce_ms（0 ~ 5000）</label>
+                <input id="debounceMs" type="number" step="100" min="0" max="5000">
+                <div class="field-tip">同一用户连续发多条短消息时合并后再回复（推荐 1200ms）</div>
+              </div>
+              <div>
+                <label>事实提炼频率（每 N 条用户消息）</label>
+                <input id="memExtractEvery" type="number" min="2" max="50">
+                <div class="field-tip">自动总结用户长期事实的触发间隔</div>
+              </div>
+              <div>
+                <label>单会话记忆条数上限</label>
+                <input id="memMaxNotes" type="number" min="5" max="100">
+              </div>
+              <div>
+                <label>大模型异常时兜底回复（留空则静默不复读）</label>
+                <input id="fallbackReply" placeholder="哎呀，我刚刚走神啦，你再跟我说一遍好不好呀～">
+              </div>
+              <div class="toggle-row">
+                <label class="switch"><input type="checkbox" id="memEnabled"><span class="slider"></span></label>
+                <div>
+                  <div class="toggle-title">启用长期记忆</div>
+                  <div class="toggle-sub">对话历史与提取的事实持久保存在 memory.json</div>
+                </div>
+              </div>
+              <div class="toggle-row">
+                <label class="switch"><input type="checkbox" id="timeAware"><span class="slider"></span></label>
+                <div>
+                  <div class="toggle-title">现实时间感知</div>
+                  <div class="toggle-sub">向模型注入当前日期、时间与星期，早晚安问候更自然</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button id="btnSaveChat" class="btn btn-primary" type="button">保存聊天行为</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 7. 长期记忆库 ---------- -->
+        <section class="page" id="page-memory">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>记忆概览与备份</h3>
+                <p class="hint"><span class="js-bot-name">Chat GPT</span>记住的所有对象信息与历史会话均保存在本机 <code>memory.json</code></p>
+              </div>
+              <div class="row">
+                <button id="btnMemRefresh" class="btn btn-ghost btn-sm" type="button">刷新记忆</button>
+                <a class="btn btn-ghost btn-sm" href="/api/memory/export" download="star_memory_backup.json">导出备份</a>
+                <button id="btnMemClearAll" class="btn btn-danger btn-sm" type="button">清空全部</button>
+              </div>
+            </div>
+            <div class="mem-stats">
+              <div class="mem-stat">
+                <div class="n" id="memSessions">0</div>
+                <div class="t">总会话数</div>
+              </div>
+              <div class="mem-stat">
+                <div class="n" id="memMessages">0</div>
+                <div class="t">缓存消息</div>
+              </div>
+              <div class="mem-stat">
+                <div class="n" id="memNotes">0</div>
+                <div class="t">长期事实</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="memory-studio">
+            <div class="card mem-sidebar-card">
+              <div class="mem-search-box">
+                <input id="memSearch" placeholder="搜索 QQ 号 / 群号 / 昵称…">
+              </div>
+              <div id="sessList" class="sess-list">
+                <div class="empty-state">加载中…</div>
+              </div>
+            </div>
+            <div class="card mem-detail-card">
+              <div id="memDetail">
+                <div class="empty-state">← 从左侧选择一个会话查看记住的事实与对话历史</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 8. 回复规则 ---------- -->
+        <section class="page" id="page-reply">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>监听与回复对象</h3>
+                <p class="hint">已支持热更新：保存后立即对运行中的进程生效</p>
+              </div>
+            </div>
+            <input type="hidden" id="replyMode" value="all-private">
+            <div class="mode-cards" id="replyModeCards">
+              <button class="mode-card active" type="button" data-mode="all-private">
+                <div class="mc-title">私聊 · 回复所有人</div>
+                <div class="mc-sub">响应所有好友的私聊消息</div>
+              </button>
+              <button class="mode-card" type="button" data-mode="user">
+                <div class="mc-title">私聊 · 指定 QQ</div>
+                <div class="mc-sub">仅回复填写的指定好友</div>
+              </button>
+              <button class="mode-card" type="button" data-mode="group">
+                <div class="mc-title">群聊 · 指定群</div>
+                <div class="mc-sub">只在指定的群聊里互动</div>
+              </button>
+              <button class="mode-card" type="button" data-mode="all-group">
+                <div class="mc-title">群聊 · 所有群</div>
+                <div class="mc-sub">响应已加入的所有 QQ 群</div>
+              </button>
+            </div>
+
+            <div class="grid" style="margin-top:16px">
+              <div><label>指定好友 QQ 号（模式 = 指定 QQ 时生效）</label><input id="targetUser" placeholder="例如 123456789"></div>
+              <div><label>指定群号（模式 = 指定群时生效）</label><input id="targetGroup" placeholder="例如 123456789"></div>
+              <div>
+                <label>群聊触发方式</label>
+                <select id="groupTrigger">
+                  <option value="at_or_name">被 @ 或提到唤醒词时回复（推荐）</option>
+                  <option value="at_only">仅在被 @ 时回复</option>
+                  <option value="all">群内每条文字都回复</option>
+                </select>
+              </div>
+              <div>
+                <label>群聊唤醒词（英文逗号分隔）</label>
+                <input id="wakeWords" placeholder="小艺">
+              </div>
+              <div>
+                <label>默认回复形式</label>
+                <select id="replyFormat">
+                  <option value="voice">仅发送 QQ 语音</option>
+                  <option value="voice+text">发送语音 + 附带文字</option>
+                  <option value="text">仅发送文字</option>
+                </select>
+              </div>
+              <div class="toggle-row" style="align-self:end;padding-bottom:6px">
+                <label class="switch"><input type="checkbox" id="ttsFallbackText"><span class="slider"></span></label>
+                <div>
+                  <div class="toggle-title">TTS 失败时自动转文字发送</div>
+                  <div class="toggle-sub">语音接口异常时不丢失回复</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button id="btnSaveReply" class="btn btn-primary" type="button">保存回复规则</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 9. 诊断检查 ---------- -->
+        <section class="page" id="page-diagnose">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>系统连通性并行诊断</h3>
+                <p class="hint">同时检测 Breeze TTS、大模型接口、NapCat 网关与进程状态并测量延迟</p>
+              </div>
+              <button id="btnDiag" class="btn btn-primary btn-sm" type="button">🩺 开始诊断</button>
+            </div>
+            <div id="diagSummary" class="diag-summary" hidden></div>
+            <div id="diagList" class="diag-list">
+              <div class="empty-state">点击右上角「开始诊断」开始检查各项服务状态</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 10. 运行日志 ---------- -->
+        <section class="page" id="page-logs">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>实时运行日志</h3>
+                <p class="hint">查看语音日志（daemon.log）与 NapCat 启动输出（napcat_launcher.log）</p>
+              </div>
+              <div class="row">
+                <label class="switch-pill"><input type="checkbox" id="logAutoRefresh"><span>自动刷新</span></label>
+                <button id="btnCopyLog" class="btn btn-ghost btn-xs" type="button">复制日志</button>
+                <button id="btnClearDaemonLog" class="btn btn-ghost btn-xs" type="button">清空日志</button>
+                <button id="btnLog" class="btn btn-primary btn-xs" type="button">立即刷新</button>
+              </div>
+            </div>
+            <div class="log-toolbar">
+              <div class="seg-tabs" id="logTabs">
+                <button class="seg-tab active" type="button" data-log="daemon">进程 daemon.log</button>
+                <button class="seg-tab" type="button" data-log="napcat">NapCat 启动器日志</button>
+              </div>
+              <input id="logFilter" class="log-filter" placeholder="输入关键词过滤日志行（如 llm / breeze / error）…">
+            </div>
+            <pre id="logBox" class="code-box tall">点击「立即刷新」查看</pre>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Custom In-App Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <h4 id="modalTitle">确认操作</h4>
+      <p id="modalDesc" class="modal-desc"></p>
+      <textarea id="modalInput" class="modal-input" rows="3" hidden></textarea>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn btn-ghost btn-sm" type="button">取消</button>
+        <button id="modalConfirm" class="btn btn-primary btn-sm" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared hidden audio player for inline feed/playground playback -->
+  <audio id="globalPlayer" preload="none"></audio>
+
+  <script src="/static/app.js?v=9"></script>
+</body>
+
+</html>

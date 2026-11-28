@@ -1,0 +1,92 @@
+# Star Voice Bot · NapCat 语音机器人管理面板
+
+一个基于 **NapCat** 的 QQ 语音机器人 **Web 管理面板**。
+
+> 说明：我只是借助 AI 在 [NapCat](https://github.com/NapNeko/NapCatQQ) 的基础上做了一个**用户交互界面**（WebUI + 一键启动器），方便不熟悉命令行的朋友配置和使用 QQ 语音机器人。核心的消息收发能力全部来自 NapCat，向 NapCat 项目致敬，希望这个小工具可以帮到大家。
+
+---
+
+## 这是什么
+
+机器人会监听你机器人小号的 QQ 消息（私聊 / 群聊 @），用大模型生成回复并合成语音发送出去。本项目为它提供：
+
+- **图形化管理面板**：浏览器里点几下就能完成全部配置，不用手改 JSON
+- **一键启动 / 关闭**：双击启动器即可拉起面板、语音进程与 NapCat；关闭面板窗口，后台进程自动全部停止
+- **人格与语气配置**：内置几套人设模板，也可以自由编辑提示词；支持长期记忆
+- **首次使用取名字**：第一次打开面板会给机器人取名，名字贯穿整个界面
+- **界面小细节**：星夜 / 晴空主题切换（带月亮星星 / 太阳云朵拖尾动画）
+
+## 界面预览
+
+面板包含：概览与控制台、模型与回复、语音与 TTS、人格与语气、在线试聊、记忆管理、运行日志等页面。
+
+## 工作原理
+
+```
+┌────────────────┐     ┌──────────────────┐     ┌─────────────┐
+│  StarVoiceBot  │────▶│ breeze_daemon.py │────▶│ breeze_tts_ │
+│  (启动器 exe)  │     │  (保活守护进程)  │     │ bridge.py   │
+└───────┬────────┘     └──────────────────┘     └──────┬──────┘
+        │                                              │
+        ▼                                              ▼
+┌────────────────┐                             ┌───────────────┐
+│ webui_server   │◀──── 浏览器面板 ────        │  NapCat (QQ)  │
+│ (Web 管理面板) │                             │  消息收发     │
+└────────────────┘                             └───────────────┘
+```
+
+- **NapCat** 负责和 QQ 通信（本项目不包含、不修改 NapCat 本体）
+- **breeze_tts_bridge** 监听 OneBot 消息 → 调用大模型 API 生成回复 → 调用 TTS API 合成语音 → 通过 NapCat 发送
+- **breeze_daemon** 负责保活上面的监听器（崩溃自动重启、单实例锁）
+- **webui_server + webui_static** 是本项目的核心：本地 Web 管理面板
+- **app.py** 是启动器：一键拉起以上所有进程
+
+## 使用方法（源码运行）
+
+1. 安装 Python 3.10+ 和依赖：
+   ```bash
+   pip install requests websocket-client
+   ```
+2. 下载并解压 [NapCat](https://github.com/NapNeko/NapCatQQ) 到项目目录下的 `NapCat.Shell/`
+3. 启动：
+   ```bash
+   python app.py
+   ```
+4. 浏览器打开 `http://127.0.0.1:8899`（Chrome / Edge 会自动弹出面板）
+5. 首次运行会自动生成 `breeze_config.json`，需要填入：
+   - **TTS API Key**（语音合成服务）
+   - **LLM API Key**（默认对接 DeepSeek，兼容 OpenAI 接口格式）
+6. 用你的机器人小号扫码登录 QQ（强烈建议专门注册一个小号，不要用大号）
+7. 可选：放一张你喜欢的图片到 `webui_static/avatar.jpg` 作为机器人头像；
+   不放的话会使用项目自带的星星图案默认头像
+
+## 目录结构
+
+```
+├── app.py                  # 一键启动器（拉起全部进程、设置窗口图标）
+├── webui_server.py         # 本地 Web 服务（配置 / 状态 / 日志 / TTS 试听 API）
+├── breeze_tts_bridge.py    # 消息监听 + 大模型回复 + TTS 合成核心
+├── breeze_daemon.py        # 监听器保活守护进程
+├── webui_static/           # 面板前端（原生 HTML/CSS/JS）
+├── napcat-launch-internal.bat  # NapCat 启动脚本
+├── make_icon.py            # 图标生成工具（可选）
+├── make_shortcut.py        # 桌面快捷方式生成工具（可选）
+└── NapCat.Shell/           # NapCat 本体（需自行下载，不入库）
+```
+
+## 免责声明
+
+- 本项目**仅供学习和技术交流使用**
+- 请遵守 QQ 用户协议及所在地区相关法律法规，**不得用于骚扰、诈骗、垃圾营销等任何违法违规用途**
+- 使用机器人小号有被腾讯风控的风险，请自行评估；产生的一切后果由使用者自行承担
+- API Key、聊天记录等数据均只保存在本机，请妥善保管，不要把 `breeze_config.json`、`memory.json` 分享给他人
+
+## 致谢
+
+- [NapCatQQ](https://github.com/NapNeko/NapCatQQ) —— 本项目全部 QQ 消息能力的来源，无 NapCat 就没有这个工具
+- [DeepSeek](https://www.deepseek.com/) / 各大模型与 TTS 服务商
+- 本项目的界面与胶水代码在 AI（Claude / CodeBuddy）协助下完成
+
+## 许可证
+
+本项目代码部分采用 MIT 许可证；NapCat 本体遵循其自身的开源许可证。
