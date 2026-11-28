@@ -6,6 +6,8 @@ memory.json
 # 个人照片素材
 star_source.jpg
 webui_static/avatar.jpg
+# 人像图标（含个人照片，仅供本地打包使用）
+star_portrait.ico
 # 运行日志与 PID
 *.log
 *.pid
