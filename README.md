@@ -55,6 +55,8 @@
 
 ## 使用方法（源码运行）
 
+> 💡 **不想装环境？** 到 [Releases](../../releases) 页面或本仓库根目录下载 `StarVoiceBot_share.zip`，已内置 Python 环境、全部依赖和 NapCat，解压后双击 `StarVoiceBot.exe` 即可使用，无需任何配置。
+
 1. 双击运行 `setup.bat`（或手动执行下面两步）：
    - 检查 Python 环境（需要 Python 3.10+，[下载地址](https://www.python.org/downloads/)，安装时勾选 "Add Python to PATH"）
    - 自动安装依赖：
