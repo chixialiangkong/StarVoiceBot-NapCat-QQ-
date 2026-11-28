@@ -20,6 +20,18 @@
 
 面板包含：概览与控制台、模型与回复、语音与 TTS、人格与语气、在线试聊、记忆管理、运行日志等页面。
 
+## 运行环境
+
+| 项目 | 源码运行 | 免安装版（`StarVoiceBot_share.zip`） |
+| --- | --- | --- |
+| 操作系统 | Windows 10 / 11（64 位） | Windows 10 / 11（64 位） |
+| Python | 3.10+（需加入 PATH） | ❌ 不需要，已内置 |
+| 第三方库 | `requests`、`websocket-client`（`setup.bat` 自动装） | ❌ 不需要，已内置 |
+| 浏览器 | Chrome 或 Edge（自动弹出面板窗口） | Chrome 或 Edge |
+| NapCat | 自行下载解压到 `NapCat.Shell/`（`setup.bat` 会引导） | ✅ 已内置 |
+
+> 懒人推荐：直接下载仓库里的 `StarVoiceBot_share.zip`，解压双击 `StarVoiceBot.exe` 即可，无需安装任何环境。
+
 ## 工作原理
 
 ```
