@@ -34,12 +34,12 @@ if exist "NapCat.Shell\napcat.mjs" (
     echo [OK] NapCat.Shell found
 ) else (
     echo [!] NapCat.Shell NOT found - the bot needs it to talk to QQ.
-    echo.
-    echo     1. Open:  https://github.com/NapNeko/NapCatQQ/releases
-    echo     2. Download the latest  NapCat.Shell.zip
-    echo     3. Unzip it into this folder so the path looks like:
-    echo            NapCat.Shell\napcat.mjs
+    echo     I can open the official download page in your browser now.
+    echo     Then download "NapCat.Shell.zip" and unzip it into this
+    echo     folder so the path looks like:  NapCat.Shell\napcat.mjs
     echo     You can skip this if you only want to look at the panel.
+    choice /C YN /M "Open the official NapCat download page now"
+    if not errorlevel 2 start "" "https://napneko.pages.dev/guide/boot/Shell"
 )
 
 REM ---- 4. Done ----
